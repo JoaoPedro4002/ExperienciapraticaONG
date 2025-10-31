@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Patinhas Felizes - Plataforma para ONGs de proteção animal">
+    <meta name="keywords" content="ONG, voluntariado, doações, animais, adoção, terceiro setor">
+    <meta name="author" content="Equipe Patinhas Felizes">
+    <title>Patinhas Felizes</title>
+    <style>
+        :root {
+            --bege-claro: #F5F5DC;
+            --bege-medio: #EAD8B1;
+            --cinza-claro: #D9D9D9;
+            --cinza-medio: #808080;
+            --marrom-suave: #A1887F;
+            --areia-escura: #C2B280;
+            --cinza-escuro: #4F4F4F;
+            --branco-gelo: #FAFAFA;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bege-claro);
+            color: var(--cinza-escuro);
+            scroll-behavior: smooth;
+        }
+        header {
+            background-color: var(--cinza-medio);
+            color: var(--branco-gelo);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+        }
+        nav ul li a {
+            color: var(--branco-gelo);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: var(--bege-medio);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .bar {
+            height: 3px;
+            width: 25px;
+            background-color: var(--branco-gelo);
+            margin: 4px 0;
+            transition: 0.3s;
+        }
+        .hamburger.active .bar:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active .bar:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background-color: var(--cinza-medio);
+                text-align: center;
+            }
+            nav ul.active {
+                display: flex;
+            }
+            .hamburger {
+                display: flex;
+            }
+        }
+        section {
+            padding: 40px;
+            text-align: center;
+            background-color: var(--branco-gelo);
+            margin: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        button {
+            background-color: var(--marrom-suave);
+            color: var(--branco-gelo);
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        button:hover {
+            background-color: var(--areia-escura);
+            transform: scale(1.05);
+        }
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--bege-medio);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid var(--cinza-claro);
+            border-radius: 5px;
+            background-color: var(--branco-gelo);
+        }
+        footer {
+            background-color: var(--cinza-escuro);
+            color: var(--bege-claro);
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Patinhas Felizes</h1>
+        <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        <nav>
+            <ul id="menu">
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#voluntariado">Voluntariado</a></li>
+                <li><a href="#doacoes">Doações</a></li>
+                <li><a href="#cadastro">Cadastro</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="sobre">
+        <h2>Sobre a ONG Patinhas Felizes</h2>
+        <p>Somos uma organização dedicada à proteção e bem-estar animal. Trabalhamos com resgates, adoções responsáveis e campanhas educativas.</p>
+    </section>
+
+    <section id="projetos">
+        <h2>Nossos Projetos</h2>
+        <div class="projeto">
+            <h3>Lar Temporário</h3>
+            <p>Conectamos animais resgatados a famílias temporárias até encontrarem um lar definitivo.</p>
+        </div>
+        <div class="projeto">
+            <h3>Mutirões de Castração</h3>
+            <p>Promovemos ações de castração acessíveis para controle populacional e saúde animal.</p>
+        </div>
+    </section>
+
+    <section id="voluntariado">
+        <h2>Seja um Voluntário</h2>
+        <p>Ajude-nos em eventos, campanhas e cuidados com os animais. Sua ajuda faz a diferença!</p>
+        <button onclick="window.location.href='#cadastro'">Quero Participar</button>
+    </section>
+
+    <section id="doacoes">
+        <h2>Faça uma Doação</h2>
+        <p>Contribua para continuarmos salvando vidas e oferecendo amor aos nossos animais.</p>
+        <button onclick="window.location.href='#cadastro'">Doar Agora</button>
+    </section>
+
+    <section id="cadastro">
+        <h2>Cadastre-se</h2>
+        <form>
+            <label for="nome">Nome Completo</label>
+            <input type="text" id="nome" name="nome" required>
+
+            <label for="cpf">CPF</label>
+            <input type="text" id="cpf" name="cpf" required placeholder="000.000.000-00">
+
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" required placeholder="(00) 00000-0000">
+
+            <label for="data">Data de Nascimento</label>
+            <input type="date" id="data" name="data" required>
+
+            <label for="genero">Gênero</label>
+            <select id="genero" name="genero">
+                <option value="">Selecione</option>
+                <option value="Feminino">Feminino</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Outro">Outro</option>
+                <option value="Prefiro não informar">Prefiro não informar</option>
+            </select>
+
+            <label for="endereco">Endereço</label>
+            <input type="text" id="endereco" name="endereco" required>
+
+            <button type="submit">Enviar Cadastro</button>
+        </form>
+    </section>
+
+    <section id="contato">
+        <h2>Contato</h2>
+        <p>Entre em contato conosco para saber mais sobre nossos projetos, voluntariado e adoções.</p>
+        <ul>
+            <li><strong>Telefone:</strong> (11) 93017-9831</li>
+            <li><strong>Email:</strong> <a href="mailto:portoj100@gmail.com">portoj100@gmail.com</a></li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Patinhas Felizes | 📞 (11) 93017-9831 | ✉️ portoj100@gmail.com</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            const hamburger = document.getElementById('hamburger');
+            menu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
